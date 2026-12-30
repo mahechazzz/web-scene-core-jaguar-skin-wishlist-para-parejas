@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Página Responsiva</title>
+    <style>
+        :root {
+            --primary: #4a90e2;
+            --secondary: #f5f5f5;
+            --text: #333;
+            --font-base: 16px;
+        }
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: var(--font-base);
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--secondary);
+        }
+        header {
+            background: var(--primary);
+            color: #fff;
+            padding: 1rem 2rem;
+            text-align: center;
+        }
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            background: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,.1);
+        }
+        nav a {
+            padding: 0.75rem 1.5rem;
+            text-decoration: none;
+            color: var(--text);
+            transition: background .3s, color .3s;
+        }
+        nav a:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        article {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,.1);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        article img {
+            max-width: 100%;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+        article h2 {
+            margin: 0 0 0.5rem;
+            font-size: 1.25rem;
+        }
+        article p {
+            flex: 1;
+            margin-bottom: 1rem;
+        }
+        article a {
+            align-self: flex-start;
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: bold;
+        }
+        footer {
+            text-align: center;
+            padding: 1rem;
+            background: var(--primary);
+            color: #fff;
+            margin-top: 2rem;
+        }
+        @media (max-width: 600px) {
+            header, nav, footer {
+                padding: 1rem;
+            }
+            nav a {
+                padding: 0.5rem 1rem;
+            }
+            article h2 {
+                font-size: 1.15rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Bienvenido a Mi Sitio Web</h1>
+    </header>
+    <nav>
+        <a href="#">Inicio</a>
+        <a href="#">Acerca de</a>
+        <a href="#">Servicios</a>
+        <a href="#">Portafolio</a>
+        <a href="#">Contacto</a>
+    </nav>
+    <main>
+        <article>
+            <img src="https://picsum.photos/400/250?random=1" alt="Imagen aleatoria 1">
+            <h2>Título del Artículo 1</h2>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque non velit vel dolor luctus placerat.</p>
+            <a href="#">Leer más</a>
+        </article>
+        <article>
+            <img src="https://picsum.photos/400/250?random=2" alt="Imagen aleatoria 2">
+            <h2>Título del Artículo 2</h2>
+            <p>Praesent at nisi nec sapien faucibus consequat. Nulla facilisi. Sed in lacinia justo.</p>
+            <a href="#">Leer más</a>
+        </article>
+        <article>
+            <img src="https://picsum.photos/400/250?random=3" alt="Imagen aleatoria 3">
+            <h2>Título del Artículo 3</h2>
+            <p>Aliquam erat volutpat. Proin sed metus in ipsum pulvinar accumsan non nec mauris.</p>
+            <a href="#">Leer más</a>
+        </article>
+        <article>
+            <img src="https://picsum.photos/400/250?random=4" alt="Imagen aleatoria 4">
+            <h2>Título del Artículo 4</h2>
+            <p>Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae.</p>
+            <a href="#">Leer más</a>
+        </article>
+    </main>
+    <footer>
+        © 2026 Mi Sitio Web. Todos los derechos reservados.
+    </footer>
+</body>
+</html>
