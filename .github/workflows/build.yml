@@ -1,0 +1,61 @@
+name: build
+on: workflow_dispatch
+permissions: {contents: write, pages: write, id-token: write}
+jobs:
+  web:
+    if: github.event.repository.name != 'nova'
+    runs-on: ubuntu-latest
+    environment: {name: github-pages}
+    steps:
+      - uses: actions/checkout@v6
+      - run: mkdir site && cp index.html site/
+      - uses: actions/upload-pages-artifact@v4
+        with: {path: site}
+      - uses: actions/deploy-pages@v4
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with: {node-version: 24}
+      - shell: bash
+        env: {NAME: "${{ github.event.repository.name }}"}
+        run: |
+          set -eo pipefail
+          {
+          mkdir app && cp index.html app/ && cd app
+          echo "const {app,BrowserWindow}=require('electron');app.whenReady().then(()=>new BrowserWindow({width:1000,height:720,autoHideMenuBar:true}).loadFile('index.html'));app.on('window-all-closed',()=>app.quit())" > main.js
+          echo "{\"name\":\"$NAME\",\"version\":\"1.0.0\",\"main\":\"main.js\",\"build\":{\"appId\":\"com.nova.app\"}}" > package.json
+          npm i -D electron@latest electron-builder@latest
+          npx electron-builder --win portable --publish never
+          } 2>&1 | tee "$GITHUB_WORKSPACE/build.log"
+      - if: failure()
+        shell: bash
+        run: echo "::error::$(tail -c 3000 build.log | sed 's/%/%25/g' | awk '{printf "%s%%0A",$0}')"
+      - uses: softprops/action-gh-release@v2
+        with: {tag_name: "v${{ github.run_number }}", files: app/dist/*.exe}
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with: {node-version: 24}
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: "21"}
+      - env: {NAME: "${{ github.event.repository.name }}"}
+        run: |
+          set -eo pipefail
+          {
+          mkdir -p app/www && cp index.html app/www/ && cd app
+          npm init -y
+          npm i @capacitor/core@latest @capacitor/android@latest
+          npm i -D @capacitor/cli@latest
+          ID=$(echo "$NAME" | tr 'A-Z' 'a-z' | tr -cd 'a-z0-9')
+          echo "{\"appId\":\"com.nova.a$ID\",\"appName\":\"$NAME\",\"webDir\":\"www\"}" > capacitor.config.json
+          npx cap add android
+          cd android && ./gradlew assembleDebug
+          } 2>&1 | tee "$GITHUB_WORKSPACE/build.log"
+      - if: failure()
+        run: echo "::error::$(tail -c 3000 build.log | sed 's/%/%25/g' | awk '{printf "%s%%0A",$0}')"
+      - uses: softprops/action-gh-release@v2
+        with: {tag_name: "v${{ github.run_number }}", files: app/android/app/build/outputs/apk/debug/app-debug.apk}
